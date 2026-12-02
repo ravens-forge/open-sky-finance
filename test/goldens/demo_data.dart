@@ -24,8 +24,12 @@ final demo = <String, String>{};
 /// expense and income groups with their categories, six months of salary
 /// and spending up to Thursday, September 17, 2026, two scheduled payments,
 /// labels, budgets, eight reminders (one overdue, one paused, three automatic)
-/// and three items in the Trash.
-Future<void> seedDemo(AppDatabase db) async {
+/// and three items in the Trash. [tr] translates each name and title the
+/// user would have typed; the keys of [demo] stay in English.
+Future<void> seedDemo(
+  AppDatabase db, {
+  String Function(String text) tr = _same,
+}) async {
   demo.clear();
   await db.settingsRepository.set(SettingKeys.defaultCurrency, 'EUR');
 
@@ -40,7 +44,7 @@ Future<void> seedDemo(AppDatabase db) async {
   }) async => demo[name] = ok(
     await db.assetsAccountsRepository.save(
       AssetsAccountDraft(
-        name: name,
+        name: tr(name),
         type: type,
         currency: currency,
         openingBalance: m(opening),
@@ -80,7 +84,7 @@ Future<void> seedDemo(AppDatabase db) async {
   }) async {
     final id = ok(
       await db.categoriesRepository.saveGroup(
-        CategoryGroupDraft(name: name, kind: kind),
+        CategoryGroupDraft(name: tr(name), kind: kind),
       ),
     );
     demo[name] = id;
@@ -88,7 +92,7 @@ Future<void> seedDemo(AppDatabase db) async {
       demo[category] = ok(
         await db.categoriesRepository.saveCategory(
           CategoryDraft(
-            name: category,
+            name: tr(category),
             groupId: id,
             icon: icon,
             color: categoryColors[color++ % categoryColors.length],
@@ -132,7 +136,7 @@ Future<void> seedDemo(AppDatabase db) async {
   await group('Other', {});
 
   for (final label in ['vacation', 'car', 'work', 'gifts', 'home']) {
-    demo[label] = ok(await db.labelsRepository.save(name: label));
+    demo[label] = ok(await db.labelsRepository.save(name: tr(label)));
   }
 
   Future<String> tx(
@@ -156,7 +160,7 @@ Future<void> seedDemo(AppDatabase db) async {
         assetsAccountId: demo[account]!,
         toAssetsAccountId: to == null ? null : demo[to],
         categoryId: category == null ? null : demo[category],
-        title: title,
+        title: tr(title),
         labelIds: [for (final l in labels) demo[l]!],
       ),
     ),
@@ -348,7 +352,7 @@ Future<void> seedDemo(AppDatabase db) async {
           assetsAccountId: demo[account]!,
           toAssetsAccountId: to == null ? null : demo[to],
           categoryId: category == null ? null : demo[category],
-          title: title,
+          title: tr(title),
         ),
         schedule: ReminderSchedule(
           frequency: frequency,
@@ -432,9 +436,9 @@ Future<void> seedDemo(AppDatabase db) async {
   );
   // The rent of July and August was recorded from its reminder.
   await db.customStatement(
-    "UPDATE transactions SET reminder_id = ? WHERE title = 'Rent' "
+    'UPDATE transactions SET reminder_id = ? WHERE title = ? '
     "AND occurred_at BETWEEN '2026-07' AND '2026-09'",
-    [demo['reminder:Rent']],
+    [demo['reminder:Rent'], tr('Rent')],
   );
 
   // The Trash: one item deleted today, two on September 12.
@@ -487,3 +491,5 @@ Future<void> seedDemo(AppDatabase db) async {
         ),
       );
 }
+
+String _same(String text) => text;

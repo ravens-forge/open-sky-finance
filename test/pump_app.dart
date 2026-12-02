@@ -23,7 +23,8 @@ import 'package:open_sky_finance/features/onboarding/models/onboarding_steps.dar
 /// later from `tester.runAsync`, so Home starts with every section hidden
 /// unless [showHome]; write what Home should show in [seed], which runs
 /// before the app is pumped. The clock stays at [now] (default: when the
-/// test starts). [overrides] replace more providers.
+/// test starts). [overrides] replace more providers, and [wrap] puts the app
+/// inside another widget.
 Future<ProviderContainer> pumpApp(
   WidgetTester tester, {
   bool onboarded = true,
@@ -32,6 +33,7 @@ Future<ProviderContainer> pumpApp(
   Future<void> Function(AppDatabase db)? seed,
   DateTime? now,
   List<Override> overrides = const [],
+  Widget Function(Widget app)? wrap,
 }) async {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   final db = AppDatabase(executor: NativeDatabase.memory());
@@ -72,9 +74,11 @@ Future<ProviderContainer> pumpApp(
     container.dispose();
     await tester.runAsync(db.close);
   });
-  await tester.pumpWidget(
-    UncontrolledProviderScope(container: container, child: const App()),
+  final app = UncontrolledProviderScope(
+    container: container,
+    child: const App(),
   );
+  await tester.pumpWidget(wrap?.call(app) ?? app);
   await settle(tester);
   return container;
 }

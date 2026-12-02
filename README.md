@@ -15,9 +15,9 @@ Open Sky Finance is a free and open-source personal finance app built with Flutt
 Everything stays on your device. There is no server, no sign-up, no user profile, no analytics and no network access.
 
 <p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Home page with favorite assets accounts, net worth, net income and a cash flow chart" width="250">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="Transactions page for September with scheduled transactions and daily totals" width="250">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Balance sheet with net worth, assets and their change since last month" width="250">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg" alt="Home page with favorite assets accounts, net worth, net income and a cash flow chart" width="250">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg" alt="Transactions page for September with scheduled transactions and daily totals" width="250">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg" alt="Balance sheet with net worth, assets and their change since last month" width="250">
 </p>
 
 ## Key features

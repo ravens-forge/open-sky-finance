@@ -35,6 +35,7 @@ fvm flutter gen-l10n                                           # regenerate loca
 fvm flutter analyze
 fvm flutter test
 fvm dart format .
+fvm flutter test test/store/store_screenshots.dart             # redraw the store images and videos in fastlane/ (on Windows, needs ffmpeg)
 ```
 
 ## Before opening a pull request

@@ -26,7 +26,7 @@ class AppLogo extends StatelessWidget {
       label: context.l10n.appTitle,
       child: CustomPaint(
         size: Size(height * _viewBox.width / _viewBox.height, height),
-        painter: _LogoPainter(scheme.primary, scheme.onSurface),
+        painter: AppLogoPainter(scheme.primary, scheme.onSurface),
       ),
     );
   }
@@ -35,8 +35,12 @@ class AppLogo extends StatelessWidget {
 // Crop of the 1254 × 1254 master to the shape.
 const _viewBox = Rect.fromLTWH(266, 341, 722, 511);
 
-class _LogoPainter extends CustomPainter {
-  _LogoPainter(this.arc, this.ink);
+/// Paints the mark with its [arc] and its rules in [ink].
+class AppLogoPainter extends CustomPainter {
+  AppLogoPainter(this.arc, this.ink);
+
+  /// The mark's width for a height of 1.
+  static final aspectRatio = _viewBox.width / _viewBox.height;
 
   final Color arc;
   final Color ink;
@@ -67,5 +71,5 @@ class _LogoPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_LogoPainter old) => old.arc != arc || old.ink != ink;
+  bool shouldRepaint(AppLogoPainter old) => old.arc != arc || old.ink != ink;
 }
