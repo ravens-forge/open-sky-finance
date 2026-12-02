@@ -52,7 +52,7 @@ dev_dependencies:
   image: ^4.10.1
 
   # Code generation: Drift tables/DAOs and Riverpod providers
-  build_runner: ^2.16.1
+  build_runner: ^2.16.2
   drift_dev: ^2.35.0
   riverpod_generator: ^4.0.9
 
