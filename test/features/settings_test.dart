@@ -26,7 +26,7 @@ void main() {
   setUp(() {
     PackageInfo.setMockInitialValues(
       appName: 'Open Sky Finance',
-      packageName: 'com.ravensforge.open_sky_finance',
+      packageName: 'com.ravensforge.openskyfinance',
       version: '1.2.3',
       buildNumber: '4',
       buildSignature: '',

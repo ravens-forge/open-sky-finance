@@ -1,4 +1,4 @@
-package com.ravensforge.open_sky_finance
+package com.ravensforge.openskyfinance
 
 import android.content.Intent
 import io.flutter.embedding.android.FlutterActivity

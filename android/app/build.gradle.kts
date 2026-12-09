@@ -21,7 +21,7 @@ fun signingValue(env: String, property: String): String? =
 val releaseStoreFile = signingValue("ANDROID_KEYSTORE_PATH", "storeFile")
 
 android {
-    namespace = "com.ravensforge.open_sky_finance"
+    namespace = "com.ravensforge.openskyfinance"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -34,7 +34,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.ravensforge.open_sky_finance"
+        applicationId = "com.ravensforge.openskyfinance"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

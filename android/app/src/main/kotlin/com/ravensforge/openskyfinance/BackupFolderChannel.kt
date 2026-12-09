@@ -1,4 +1,4 @@
-package com.ravensforge.open_sky_finance
+package com.ravensforge.openskyfinance
 
 import android.app.Activity
 import android.content.Intent
