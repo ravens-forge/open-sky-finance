@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 Two other version numbers exist and are **not** the app version: the Drift database `schemaVersion` and the backup format `schemaVersion`. Note changes to either one here.
 
+## [1.1.0] - 2026-12-09
+
+### Changed
+
+- The app identifier is now `com.ravensforge.openskyfinance`, the same on Android and iOS. Builds of 1.0.0 and 1.0.1 stay installed as a separate app: export a backup from them and restore it in 1.1.0 to keep your data.
+- Store screenshots and feature graphics show the app's own screens in English, Spanish and French, with preview videos and sets for 6.3" iPhones and Android tablets.
+
 ## [1.0.1] - 2026-11-18
 
 ### Fixed
@@ -62,5 +69,6 @@ Two other version numbers exist and are **not** the app version: the Drift datab
 - Charts on Home and on an assets account show the values of a month in a row above the chart: tap anywhere in a month's column, or drag across, and the month stays selected; "View month" opens it. No more press and hold.
 - The calendar's Balance sheet tab follows the selected day or month, future dates included (scheduled transactions up to that day count), and keeps the figures on screen while the next ones load.
 
+[1.1.0]: https://github.com/ravens-forge/open-sky-finance/releases/tag/v1.1.0
 [1.0.1]: https://github.com/ravens-forge/open-sky-finance/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ravens-forge/open-sky-finance/releases/tag/v1.0.0
